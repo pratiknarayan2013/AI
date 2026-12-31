@@ -1,0 +1,42 @@
+server:
+  port: 8080
+
+spring:
+  application:
+    name: pr-review-assistant
+  datasource:
+    url: jdbc:h2:file:./data/prreview;AUTO_SERVER=TRUE
+    driver-class-name: org.h2.Driver
+    username: sa
+    password:
+  jpa:
+    hibernate:
+      ddl-auto: update
+    open-in-view: false
+  h2:
+    console:
+      enabled: true
+      path: /h2-console
+
+github:
+  token: ${GITHUB_TOKEN:}
+  webhook-secret: ${GITHUB_WEBHOOK_SECRET:}
+  api-base-url: ${GITHUB_API_BASE_URL:https://api.github.com}
+  bot-username: ${GITHUB_BOT_USERNAME:pr-review-bot}
+
+llm:
+  provider: ${LLM_PROVIDER:ollama}        # openai | ollama
+  api-key: ${LLM_API_KEY:}
+  base-url: ${LLM_BASE_URL:https://api.openai.com/v1}
+  model: ${LLM_MODEL:gpt-4o-mini}
+  max-diff-chars-per-chunk: 6000
+  temperature: 0.2
+
+rag:
+  ollama-base-url: ${RAG_OLLAMA_BASE_URL:http://localhost:11434}
+  chat-model-name: ${RAG_CHAT_MODEL_NAME:qwen3:1.7b}
+
+logging:
+  level:
+    com.prreview: INFO
+

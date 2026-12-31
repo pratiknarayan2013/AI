@@ -1,0 +1,28 @@
+{
+  "action": "opened",
+  "number": 42,
+  "pull_request": {
+    "number": 42,
+    "title": "Add user lookup endpoint",
+    "body": "This PR adds a new endpoint to fetch a user by id.",
+    "state": "open",
+    "diff_url": "https://github.com/octocat/hello-world/pull/42.diff",
+    "html_url": "https://github.com/octocat/hello-world/pull/42",
+    "head": {
+      "sha": "abc123headsha",
+      "ref": "feature/user-lookup"
+    },
+    "base": {
+      "sha": "def456basesha",
+      "ref": "main"
+    }
+  },
+  "repository": {
+    "name": "hello-world",
+    "full_name": "octocat/hello-world",
+    "owner": {
+      "login": "octocat"
+    }
+  }
+}
+
